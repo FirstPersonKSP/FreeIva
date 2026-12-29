@@ -42,11 +42,13 @@ namespace FreeIva
 		[KSPField]
 		public Vector3 centrifugeAlignmentRotation = new Vector3(180, 0, 180);
 
+#if DEBUG
 		[KSPEvent(guiActiveEditor = true)]
 		public void ActivateInEditor()
 		{
 			KerbalIvaAddon.Instance.StartEditorIVA();
 		}
+#endif
 
 		public IDeployable Deployable
 		{
