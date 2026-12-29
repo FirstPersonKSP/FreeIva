@@ -14,10 +14,8 @@ namespace FreeIva
 	{
 		private static string str_CanTraverse = Localizer.Format("#FreeIVA_PartInfo_CanTraverse");
 		private static string str_NotBlockHatch = Localizer.Format("#FreeIVA_PartInfo_NotBlockHatch");
-		[KSPField]
-		public string passThroughNodeA = string.Empty;
-		[KSPField]
-		public string passThroughNodeB = string.Empty;
+
+		public Dictionary<string, string> passThroughNodes;
 
 		[KSPField]
 		public bool doesNotBlockEVA = false;
@@ -64,6 +62,8 @@ namespace FreeIva
 		{
 			base.OnLoad(node);
 
+			string passThroughNodeA = null, passThroughNodeB = null;
+
 			foreach (var cfgValue in node.values.values)
 			{
 				switch (cfgValue.name)
@@ -76,7 +76,43 @@ namespace FreeIva
 							GameObject.Destroy(obj.gameObject);
 						}
 						break;
+					case nameof(passThroughNodeA):
+						passThroughNodeA = cfgValue.value;
+						break;
+					case nameof(passThroughNodeB):
+						passThroughNodeB = cfgValue.value;
+						break;
 				}
+			}
+
+			if (HighLogic.LoadedScene == GameScenes.LOADING)
+			{
+				passThroughNodes = new Dictionary<string, string>();
+
+				if (passThroughNodeA != null && passThroughNodeB != null)
+				{
+					passThroughNodes[passThroughNodeA] = passThroughNodeB;
+					passThroughNodes[passThroughNodeB] = passThroughNodeA;
+				}
+
+				foreach (var childNode in node.nodes.nodes)
+				{
+					if (childNode.name == "PASSTHROUGH")
+					{
+						if (childNode.TryGetValue(nameof(passThroughNodeA), ref passThroughNodeA) && 
+							childNode.TryGetValue(nameof(passThroughNodeB), ref passThroughNodeB))
+						{
+							passThroughNodes[passThroughNodeA] = passThroughNodeB;
+							passThroughNodes[passThroughNodeB] = passThroughNodeA;
+						}
+					}
+				}
+			}
+			else
+			{
+				int moduleIndex = part.modules.IndexOf(this);
+				var prefabModule = part.partInfo.partPrefab.modules[moduleIndex] as ModuleFreeIva;
+				passThroughNodes = prefabModule.passThroughNodes;
 			}
 		}
 
@@ -189,7 +225,7 @@ namespace FreeIva
 			{
 				string hatchInfo = str_NotBlockHatch;
 
-				if (passThroughNodeA == string.Empty)
+				if (passThroughNodes.Count == 0)
 				{
 					result = hatchInfo;
 				}

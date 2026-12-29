@@ -26,11 +26,13 @@
 * Add info message for SSPX parts when the IVAs are not installed
 * Add support for ReStockPlus spherical pod parts when Making History is not installed
 * Fix incorrect part name for orbital engine cluster from Near Future Spacecraft
+* Add flag to hide internals when in overlay mode, so that parts without depth masks can just be hidden.  Applies to several stock adapter parts.
 * Fix issues with B9PSConditionalProp when applied to hatches.  Props are now deleted instead of deactivated if their subtype is not active.
 * Add missing bottom hatch to vertical hub node from Planetside
 * Fixed bugs when using PhysicsHold (thanks @R-T-B)
 * Fix Russian translation for "Open Hatch" (thanks @alvaroalonsoparrondo-a11y)
 * Added support for Vulkan render pipeline (thanks @jrodrigv)
+* Allow multiple sets of passthrough nodes per part.  Both sides of squad cargo bays and structural tubes now support passthrough.
 
 
 ## 0.2.20.2 - 2025-10-24

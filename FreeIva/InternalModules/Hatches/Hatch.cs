@@ -599,16 +599,7 @@ namespace FreeIva
 				var ivaPartModule = otherPart.GetModule<ModuleFreeIva>();
 				if (ivaPartModule == null) return null;
 
-				string passThroughNodeName = null;
-				if (otherNode.id == ivaPartModule.passThroughNodeA)
-				{
-					passThroughNodeName = ivaPartModule.passThroughNodeB;
-				}
-				else if (otherNode.id == ivaPartModule.passThroughNodeB)
-				{
-					passThroughNodeName = ivaPartModule.passThroughNodeA;
-				}
-				else
+				if (!ivaPartModule.passThroughNodes.TryGetValue(otherNode.id, out string passThroughNodeName))
 				{
 					// no passthrough; we're done
 					return null;
