@@ -33,6 +33,7 @@
 * Fix Russian translation for "Open Hatch" (thanks @alvaroalonsoparrondo-a11y)
 * Added support for Vulkan render pipeline (thanks @jrodrigv)
 * Allow multiple sets of passthrough nodes per part.  Both sides of squad cargo bays and structural tubes now support passthrough.
+* Fix Benjee10's C100 MK2 Passive port
 
 
 ## 0.2.20.2 - 2025-10-24
