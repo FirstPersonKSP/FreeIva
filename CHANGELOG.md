@@ -29,6 +29,8 @@
 * Fix issues with B9PSConditionalProp when applied to hatches.  Props are now deleted instead of deactivated if their subtype is not active.
 * Add missing bottom hatch to vertical hub node from Planetside
 * Fixed bugs when using PhysicsHold (thanks @R-T-B)
+* Fix Russian translation for "Open Hatch" (thanks @alvaroalonsoparrondo-a11y)
+* Added support for Vulkan render pipeline (thanks @jrodrigv)
 
 
 ## 0.2.20.2 - 2025-10-24
