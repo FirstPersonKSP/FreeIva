@@ -89,8 +89,6 @@ namespace FreeIva
 				internalCamera.nearClipPlane = 0.01f;
 				internalCameraObject.AddComponent<InternalCamera>();
 				gameObject.AddComponent<CrewHatchController>();
-
-				FlightGlobals.fetch.enabled = false;
 			}
 
 			Settings.LoadSettings();
@@ -121,6 +119,9 @@ namespace FreeIva
 			GameEvents.onVesselPartCountChanged.Remove(OnVesselPartCountChanged);
 			GameEvents.onSameVesselDock.Remove(OnSameVesselDockingChange);
 			GameEvents.onSameVesselUndock.Remove(OnSameVesselDockingChange);
+
+			// FlightGlobals persists between scenes, and flight doesn't work if it's left disabled by the editor IVA
+			if (FlightGlobals.fetch != null) FlightGlobals.fetch.enabled = true;
 
 			_instance = null;
 			KerbalIva = null;
@@ -932,6 +933,7 @@ namespace FreeIva
 		{
 			var vessel = EditorLogic.fetch.rootPart.gameObject.GetOrAddComponent<Vessel>();
 			vessel.enabled = false;
+			FlightGlobals.fetch.enabled = false; // re-enabled in OnDestroy
 			FlightGlobals.fetch.activeVessel = vessel;
 			vessel.parts = new List<Part>();
 			EditorLogic.fetch.rootPart.GetComponentsInChildren<Part>(vessel.Parts);
