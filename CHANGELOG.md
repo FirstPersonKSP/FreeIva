@@ -35,6 +35,7 @@
 * Allow multiple sets of passthrough nodes per part.  Both sides of squad cargo bays and structural tubes now support passthrough.
 * Fix Benjee10's C100 MK2 Passive port
 * Key bindings now default to match the stock game's EVA controls in order to better support non-qwerty keyboard layouts.  The key bindings in settings.cfg are now an override (and commented out).  Thanks @lhervier!
+* Fix ThroughTheEyes not reliably switching to first person when going EVA (thanks @Olympic1)
 
 
 ## 0.2.20.2 - 2025-10-24
