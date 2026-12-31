@@ -1024,7 +1024,8 @@ namespace FreeIva
 
 		public void GoEVA()
 		{
-			StartCoroutine(GoEVA_Coroutine());
+			// this hatch is destroyed with the rest of the interior when the kerbal becomes the active vessel, so it can't host the coroutine
+			KerbalIvaAddon.Instance.StartCoroutine(GoEVA_Coroutine());
 		}
 
 		bool KerbalCanEVA(Kerbal kerbal)
@@ -1063,13 +1064,18 @@ namespace FreeIva
 					yield return null;
 
 					// wait for kerbal to be ready
-					while (FlightGlobals.ActiveVessel == null || FlightGlobals.ActiveVessel.packed ||
-						FlightGlobals.ActiveVessel.evaController != gameObject.GetComponent<KerbalEVA>())
+					while (kerbalEVA != null && (FlightGlobals.ActiveVessel != kerbalEVA.vessel || kerbalEVA.vessel.packed))
 					{
 						yield return null;
 					}
 
 					yield return null;
+
+					// the kerbal may be gone by now, or the player may have switched to another vessel
+					if (kerbalEVA == null || FlightGlobals.ActiveVessel != kerbalEVA.vessel)
+					{
+						yield break;
+					}
 
 					ThroughTheEyes.EnterFirstPerson();
 				}
