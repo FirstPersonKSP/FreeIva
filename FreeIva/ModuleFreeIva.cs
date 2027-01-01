@@ -87,26 +87,23 @@ namespace FreeIva
 				}
 			}
 
-			if (HighLogic.LoadedScene == GameScenes.LOADING)
+			passThroughNodes = new Dictionary<string, string>();
+
+			if (passThroughNodeA != null && passThroughNodeB != null)
 			{
-				passThroughNodes = new Dictionary<string, string>();
+				passThroughNodes[passThroughNodeA] = passThroughNodeB;
+				passThroughNodes[passThroughNodeB] = passThroughNodeA;
+			}
 
-				if (passThroughNodeA != null && passThroughNodeB != null)
+			foreach (var childNode in node.nodes.nodes)
+			{
+				if (childNode.name == "PASSTHROUGH")
 				{
-					passThroughNodes[passThroughNodeA] = passThroughNodeB;
-					passThroughNodes[passThroughNodeB] = passThroughNodeA;
-				}
-
-				foreach (var childNode in node.nodes.nodes)
-				{
-					if (childNode.name == "PASSTHROUGH")
+					if (childNode.TryGetValue(nameof(passThroughNodeA), ref passThroughNodeA) && 
+						childNode.TryGetValue(nameof(passThroughNodeB), ref passThroughNodeB))
 					{
-						if (childNode.TryGetValue(nameof(passThroughNodeA), ref passThroughNodeA) && 
-							childNode.TryGetValue(nameof(passThroughNodeB), ref passThroughNodeB))
-						{
-							passThroughNodes[passThroughNodeA] = passThroughNodeB;
-							passThroughNodes[passThroughNodeB] = passThroughNodeA;
-						}
+						passThroughNodes[passThroughNodeA] = passThroughNodeB;
+						passThroughNodes[passThroughNodeB] = passThroughNodeA;
 					}
 				}
 			}
