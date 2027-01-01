@@ -99,6 +99,9 @@ namespace FreeIva
 		public string secondaryInternalName = string.Empty;
 		public InternalModel SecondaryInternalModel { get; private set; }
 
+		[KSPField]
+		public string autoConfigurePartName = string.Empty;
+
 		public ICentrifuge Centrifuge { get; private set; }
 		public IDeployable Deployable { get; private set; }
 
@@ -514,7 +517,7 @@ namespace FreeIva
 		{
 			// try to find the part associated with this model (note there might be more than one...)
 			// should we only do this if there are no HatchConfigs in any of the props?  I'm concerned about loading times, but probably should measure first
-			Part part = ModuleFreeIva.GetPartPrefabForInternal(internalModel.internalName);
+			Part part = ModuleFreeIva.GetPartPrefabForInternal(internalModel.internalName, autoConfigurePartName);
 
 			List<FreeIvaHatch> hatches = new List<FreeIvaHatch>();
 			List<string> boundAirlockNames = new List<string>();

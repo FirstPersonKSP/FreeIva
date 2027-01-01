@@ -175,17 +175,24 @@ namespace FreeIva
 			return null;
 		}
 
-		internal static Part GetPartPrefabForInternal(string internalName)
+		internal static Part GetPartPrefabForInternal(string internalName, string desiredPartName)
 		{
 			var partPrefabs = ModuleFreeIva.GetPartPrefabsForInternal(internalName);
 
 			if (partPrefabs == null) return null;
 
-			var part = partPrefabs.First();
+			desiredPartName = desiredPartName.Replace('_', '.');
+			var matchedPart = desiredPartName != string.Empty ? partPrefabs.FirstOrDefault(p => p.partInfo.name == desiredPartName) : null;
+			var part = matchedPart ? matchedPart : partPrefabs.First();
 
+			if (desiredPartName != string.Empty && matchedPart == null)
+			{
+				Log.Error($"No part named '{desiredPartName}' found for INTERNAL '{internalName}'");
+			}
 			if (partPrefabs.Count > 1)
 			{
-				Log.Warning($"multiple parts are referencing INTERNAL '{internalName}'; using the first one for autodetection: {part.partInfo.name}");
+				string partNames = string.Join(", ", partPrefabs.Select(p => p.partInfo.name));
+				Log.Warning($"multiple parts are referencing INTERNAL '{internalName}'; using the first one for autodetection: {part.partInfo.name}.  desiredPartName={desiredPartName}; Parts={partNames}");
 			}
 
 			return part;

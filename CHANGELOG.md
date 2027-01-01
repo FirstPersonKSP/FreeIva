@@ -43,6 +43,7 @@
 * Fix Russian translation for "Open Hatch" (thanks @alvaroalonsoparrondo-a11y)
 * Fix Benjee10's C100 MK2 Passive port
 * Fix ThroughTheEyes not reliably switching to first person when going EVA (thanks @Olympic1)
+* Internal models can now specify which part to use for autoconfiguration.  Applied this to the hitchhiker can and mobile processing lab so that they will no longer break when certain other mods are installed (but other mods that reuse these internals may no longer work properly - please report these)
 
 ## 0.2.20.2 - 2025-10-24
 
