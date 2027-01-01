@@ -555,6 +555,44 @@ namespace FreeIva
 			}
 		}
 
+
+		private Part GetAttachedPartFromNode(AttachNode node)
+		{
+			if (node.attachedPart != null)
+			{
+				return node.attachedPart;
+			}
+
+			// Docking ports don't fill out the attachedPart on their attachment nodes, so try to find it through here
+			var moduleDockingNode = node.owner.GetModule<ModuleDockingNode>();
+			if (moduleDockingNode != null && moduleDockingNode.referenceNode == node && moduleDockingNode.otherNode != null)
+			{
+				return moduleDockingNode.otherNode.part;
+			}
+
+			return null;
+		}
+
+		private AttachNode GetAttachNodeForPart(Part fromPart, Part toPart)
+		{
+			// note: FindOpposingNode doesn't seem to work because currentNode.owner seems to be null
+			AttachNode node = fromPart.FindAttachNodeByPart(toPart);
+
+			if (node != null)
+			{
+				return node;
+			}
+
+			// Handle docking ports
+			var moduleDockingNode = fromPart.GetModule<ModuleDockingNode>();
+			if (moduleDockingNode != null && moduleDockingNode.otherNode != null && moduleDockingNode.otherNode.part == toPart)
+			{
+				return moduleDockingNode.referenceNode;
+			}
+
+			return null;
+		}
+
 		private FreeIvaHatch FindConnectedHatch()
 		{
 			// these variables are set in the below loop
@@ -588,8 +626,7 @@ namespace FreeIva
 			Part otherPart = currentNode.attachedPart;
 			while (otherPart != null)
 			{
-				// note: FindOpposingNode doesn't seem to work because currentNode.owner seems to be null
-				otherNode = otherPart.FindAttachNodeByPart(currentPart);
+				otherNode = GetAttachNodeForPart(otherPart, currentPart);
 
 				// if we found an internal module, we're done
 				otherIvaModule = InternalModuleFreeIva.GetForModel(otherPart.internalModel);
@@ -615,7 +652,7 @@ namespace FreeIva
 				}
 
 				currentPart = otherPart;
-				otherPart = currentNode.attachedPart;
+				otherPart = GetAttachedPartFromNode(currentNode);
 			}
 
 			while (otherIvaModule != null)

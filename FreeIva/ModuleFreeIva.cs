@@ -110,12 +110,6 @@ namespace FreeIva
 					}
 				}
 			}
-			else
-			{
-				int moduleIndex = part.modules.IndexOf(this);
-				var prefabModule = part.partInfo.partPrefab.modules[moduleIndex] as ModuleFreeIva;
-				passThroughNodes = prefabModule.passThroughNodes;
-			}
 		}
 
 		void OnLoadFinalize()
@@ -264,6 +258,10 @@ namespace FreeIva
 				isEnabled = false;
 				enabled = false;
 			}
+
+			int moduleIndex = part.modules.IndexOf(this);
+			var prefabModule = part.partInfo.partPrefab.modules[moduleIndex] as ModuleFreeIva;
+			passThroughNodes = prefabModule.passThroughNodes;
 		}
 
 		public void OnInternalCreated(InternalModuleFreeIva internalModule)
